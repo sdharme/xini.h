@@ -59,6 +59,7 @@
  *  Parameters:
  *      - IDENTIFIER: Enumerator constant used in the code.
  *      - string: String used in the INI file and mapped to this enumerator.
+ *                Must be quoted
  *
  * User types:
  * ~~~~~~~~~~~
@@ -455,7 +456,7 @@ XINI_ENUMS
 #undef XINI_ENUM
 
 #define XINI_ENUM_VAL(id, string)                                              \
-  else if (strcmp(src, #string) == 0) {                                        \
+  else if (strcmp(src, string) == 0) {                                         \
     *dest = id;                                                                \
   }
 
@@ -717,7 +718,7 @@ static inline void xini__print_bool(FILE *file, xini_bool value) {
 }
 
 // generate enum printers
-#define XINI_ENUM_VAL(id, str) #str,
+#define XINI_ENUM_VAL(id, str) str,
 #define XINI_ENUM(name, values)                                                \
   static inline void xini__print_enum_##name(FILE *file,                       \
                                              xini_enum_##name value) {         \
