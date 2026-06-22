@@ -1,5 +1,5 @@
 /*
- * xini.h - X-macro powered header-only INI parser - v0.3.0
+ * xini.h - X-macro powered header-only INI parser - v0.3.1
  * ========================================================
  *
  * Just define your INI schema using the provided X-macro API. The library
@@ -326,11 +326,10 @@ XINI_SECTIONS
 // Refer example/example.c for demo.
 
 #define XINI_USER_TYPE(type, name)                                             \
-  static inline bool xini_user_parse_##name(xini_user_##name *dest,            \
-                                            const char *src, bool reparse);    \
-  static inline void xini_user_print_##name(FILE *file,                        \
-                                            xini_user_##name value);           \
-  static inline void xini_user_free_##name(xini_user_##name *s);
+  bool xini_user_parse_##name(xini_user_##name *dest, const char *src,         \
+                              bool reparse);                                   \
+  void xini_user_print_##name(FILE *file, xini_user_##name value);             \
+  void xini_user_free_##name(xini_user_##name *s);
 XINI_USER_TYPES
 #undef XINI_USER_TYPE
 
@@ -791,6 +790,7 @@ void xini_config_free(xini_config *cfg) {
  *                      Simplified print handler
  *   0.3.0 (2026-06-21) Fixed memory leak in xini_config_parse(...)
  *                      Reworked parse handler to fix memory leaks on reparsing
+ *   0.3.1 (2026-06-23) Bug fixes
  *
  */
 
