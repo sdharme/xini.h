@@ -14,33 +14,33 @@
   XINI_ENUM(wm_kind, WM_VALUES)
 
 #define DAY_VALUES                                                             \
-  XINI_ENUM_VAL(DAY_SUNDAY, sunday)                                            \
-  XINI_ENUM_VAL(DAY_MONDAY, monday)                                            \
-  XINI_ENUM_VAL(DAY_TUESDAY, tuesday)                                          \
-  XINI_ENUM_VAL(DAY_WEDNESDAY, wednesday)                                      \
-  XINI_ENUM_VAL(DAY_THURSDAY, thursday)                                        \
-  XINI_ENUM_VAL(DAY_FRIDAY, friday)                                            \
-  XINI_ENUM_VAL(DAY_SATURDAY, saturday)
+  XINI_ENUM_VAL(DAY_SUNDAY, "sunday")                                          \
+  XINI_ENUM_VAL(DAY_MONDAY, "monday")                                          \
+  XINI_ENUM_VAL(DAY_TUESDAY, "tuesday")                                        \
+  XINI_ENUM_VAL(DAY_WEDNESDAY, "wednesday")                                    \
+  XINI_ENUM_VAL(DAY_THURSDAY, "thursday")                                      \
+  XINI_ENUM_VAL(DAY_FRIDAY, "friday")                                          \
+  XINI_ENUM_VAL(DAY_SATURDAY, "saturday")
 
 #define MONTH_VALUES                                                           \
-  XINI_ENUM_VAL(MONTH_JANUARY, january)                                        \
-  XINI_ENUM_VAL(MONTH_FEBRUARY, february)                                      \
-  XINI_ENUM_VAL(MONTH_MARCH, march)                                            \
-  XINI_ENUM_VAL(MONTH_APRIL, april)                                            \
-  XINI_ENUM_VAL(MONTH_MAY, may)                                                \
-  XINI_ENUM_VAL(MONTH_JUNE, june)                                              \
-  XINI_ENUM_VAL(MONTH_JULY, july)                                              \
-  XINI_ENUM_VAL(MONTH_AUGUST, august)                                          \
-  XINI_ENUM_VAL(MONTH_SEPTEMBER, september)                                    \
-  XINI_ENUM_VAL(MONTH_OCTOBER, october)                                        \
-  XINI_ENUM_VAL(MONTH_NOVEMBER, november)                                      \
-  XINI_ENUM_VAL(MONTH_DECEMBER, december)
+  XINI_ENUM_VAL(MONTH_JANUARY, "january")                                      \
+  XINI_ENUM_VAL(MONTH_FEBRUARY, "february")                                    \
+  XINI_ENUM_VAL(MONTH_MARCH, "march")                                          \
+  XINI_ENUM_VAL(MONTH_APRIL, "april")                                          \
+  XINI_ENUM_VAL(MONTH_MAY, "may")                                              \
+  XINI_ENUM_VAL(MONTH_JUNE, "june")                                            \
+  XINI_ENUM_VAL(MONTH_JULY, "july")                                            \
+  XINI_ENUM_VAL(MONTH_AUGUST, "august")                                        \
+  XINI_ENUM_VAL(MONTH_SEPTEMBER, "september")                                  \
+  XINI_ENUM_VAL(MONTH_OCTOBER, "october")                                      \
+  XINI_ENUM_VAL(MONTH_NOVEMBER, "november")                                    \
+  XINI_ENUM_VAL(MONTH_DECEMBER, "december")
 
 #define WM_VALUES                                                              \
-  XINI_ENUM_VAL(WM_FLOATING, floating)                                         \
-  XINI_ENUM_VAL(WM_TILING, tiling)                                             \
-  XINI_ENUM_VAL(WM_DYNAMIC, dynamic)                                           \
-  XINI_ENUM_VAL(WM_SCROLLING, scrolling)
+  XINI_ENUM_VAL(WM_FLOATING, "floating")                                       \
+  XINI_ENUM_VAL(WM_TILING, "tiling")                                           \
+  XINI_ENUM_VAL(WM_DYNAMIC, "dynamic")                                         \
+  XINI_ENUM_VAL(WM_SCROLLING, "scrolling")
 
 // User types
 
@@ -117,7 +117,7 @@ static inline bool parse_hex(int *dest, const char *src) {
 // Parse handler: Takes "#RRGGBB" string as input and parses each color
 // component to correspoding uint8_t (r, g, b).
 
-static inline bool xini_user_parse_color(xini_user_color *dest, const char *src,
+bool xini_user_parse_color(xini_user_color *dest, const char *src,
                                          bool reparse) {
 
   (void)reparse; // We do not allocate any memory so we can simply ignore this
@@ -139,7 +139,7 @@ static inline bool xini_user_parse_color(xini_user_color *dest, const char *src,
 
 // Print handler: Print the type back in "#RRGGBB" format .
 
-static inline void xini_user_print_color(FILE *file, xini_user_color value) {
+void xini_user_print_color(FILE *file, xini_user_color value) {
 
   int hex =
       ((uint32_t)value.r << 16) | ((uint32_t)value.g << 8) | (uint32_t)value.b;
@@ -149,7 +149,7 @@ static inline void xini_user_print_color(FILE *file, xini_user_color value) {
 // Free handler: This type does not own any dynamically allocated resources,
 // so nothing needs to be freed.
 
-static inline void xini_user_free_color(xini_user_color *s) { (void)s; }
+void xini_user_free_color(xini_user_color *s) { (void)s; }
 
 int main() {
 
