@@ -204,7 +204,7 @@ XINI_SECTIONS
 #undef XINI_ENTRY
 
 #define XINI__GET_ENTRY_FLAG(sname, name)                                      \
-  (1 << (xini__entry_id_##sname##_##name))
+  ((XINI_SECTION_MASK_TYPE)1 << (xini__entry_id_##sname##_##name))
 
 #define XINI__GET_SECTION_MASK(cfg, sname) (cfg->sname.xini__entry_mask)
 
